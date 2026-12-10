@@ -20,9 +20,27 @@ const SceneRoot = lazy(() => import('./scene/SceneRoot'))
 
 gsap.registerPlugin(ScrollTrigger)
 
+export type Theme = 'dark' | 'light'
+
+function getInitialTheme(): Theme {
+  if (typeof window === 'undefined') return 'dark'
+  const saved = window.localStorage.getItem('theme')
+  if (saved === 'light' || saved === 'dark') return saved
+  return 'dark'
+}
+
 export default function App() {
   const [ready, setReady] = useState(false)
+  const [theme, setTheme] = useState<Theme>(getInitialTheme)
   const handleReady = useCallback(() => setReady(true), [])
+  const toggleTheme = useCallback(() => {
+    setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'))
+  }, [])
+
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme
+    window.localStorage.setItem('theme', theme)
+  }, [theme])
 
   useMotionBridge()
 
@@ -109,13 +127,13 @@ export default function App() {
       <Cursor />
       <div className="progress" aria-hidden="true" />
       <Suspense fallback={null}>
-        <SceneRoot />
+        <SceneRoot theme={theme} />
       </Suspense>
       <div className="atmosphere" aria-hidden="true" />
       <div className="grain" aria-hidden="true" />
 
       <div className="app-shell">
-        <Nav />
+        <Nav theme={theme} onToggleTheme={toggleTheme} />
         <main>
           <Hero />
           <About />
