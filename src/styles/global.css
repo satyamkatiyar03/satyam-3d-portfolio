@@ -1,11 +1,25 @@
 :root {
   --bg: #05080c;
-  --ink: #eef4f8;
-  --muted: #8fa0b0;
+  --ink: #f3f7fb;
+  --muted: #b6c5d4;
   --cyan: #3ee0d0;
   --lime: #e8ff6b;
-  --line: rgba(255, 255, 255, 0.09);
-  --glass-bg: linear-gradient(150deg, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0.015) 60%, rgba(255, 255, 255, 0.03));
+  --btn-ink: #041014;
+  --line: rgba(255, 255, 255, 0.14);
+  --surface: rgba(10, 16, 24, 0.72);
+  --surface-hover: rgba(18, 28, 40, 0.88);
+  --glass-bg: linear-gradient(150deg, rgba(13, 20, 30, 0.84), rgba(8, 13, 20, 0.76) 60%, rgba(13, 20, 30, 0.82));
+  --glass-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1), 0 40px 80px -50px rgba(0, 0, 0, 0.92);
+  --nav-bg: rgba(8, 12, 18, 0.78);
+  --nav-bg-scrolled: rgba(8, 12, 18, 0.92);
+  --nav-mobile-bg: rgba(8, 12, 18, 0.96);
+  --input-bg: rgba(5, 9, 14, 0.85);
+  --chip-bg: rgba(5, 8, 12, 0.86);
+  --marquee-stroke: rgba(238, 244, 248, 0.5);
+  --atmosphere-bg:
+    radial-gradient(900px 600px at 80% 8%, rgba(62, 224, 208, 0.12), transparent 60%),
+    radial-gradient(800px 600px at 4% 92%, rgba(232, 255, 107, 0.08), transparent 60%),
+    linear-gradient(180deg, rgba(5, 8, 12, 0.25), rgba(5, 8, 12, 0.65) 70%);
   --font-display: 'Syne', system-ui, sans-serif;
   --font-body: 'Sora', system-ui, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, monospace;
@@ -13,6 +27,30 @@
   --max: 1180px;
   --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
   --progress: 0;
+}
+
+[data-theme='light'] {
+  --bg: #edf2f7;
+  --ink: #0f172a;
+  --muted: #3b4c61;
+  --cyan: #0d9488;
+  --lime: #4d7c0f;
+  --btn-ink: #ffffff;
+  --line: rgba(15, 23, 42, 0.15);
+  --surface: rgba(255, 255, 255, 0.82);
+  --surface-hover: rgba(255, 255, 255, 0.96);
+  --glass-bg: linear-gradient(150deg, rgba(255, 255, 255, 0.9), rgba(248, 250, 252, 0.84) 60%, rgba(255, 255, 255, 0.88));
+  --glass-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.95), 0 24px 60px -30px rgba(15, 23, 42, 0.2);
+  --nav-bg: rgba(255, 255, 255, 0.84);
+  --nav-bg-scrolled: rgba(255, 255, 255, 0.95);
+  --nav-mobile-bg: rgba(255, 255, 255, 0.98);
+  --input-bg: rgba(255, 255, 255, 0.92);
+  --chip-bg: rgba(255, 255, 255, 0.92);
+  --marquee-stroke: rgba(15, 23, 42, 0.35);
+  --atmosphere-bg:
+    radial-gradient(900px 600px at 80% 8%, rgba(13, 148, 136, 0.12), transparent 60%),
+    radial-gradient(800px 600px at 4% 92%, rgba(77, 124, 15, 0.08), transparent 60%),
+    linear-gradient(180deg, rgba(237, 242, 247, 0.35), rgba(237, 242, 247, 0.72) 70%);
 }
 
 *,
@@ -32,6 +70,7 @@ body {
   color: var(--ink);
   background: var(--bg);
   -webkit-font-smoothing: antialiased;
+  transition: background-color 0.35s var(--ease), color 0.35s var(--ease);
 }
 
 /* Required by Lenis (smooth scroll): let the document define the scroll height. */
@@ -106,10 +145,7 @@ img {
   inset: 0;
   z-index: 1;
   pointer-events: none;
-  background:
-    radial-gradient(900px 600px at 80% 8%, rgba(62, 224, 208, 0.1), transparent 60%),
-    radial-gradient(800px 600px at 4% 92%, rgba(232, 255, 107, 0.07), transparent 60%),
-    linear-gradient(180deg, transparent, rgba(5, 8, 12, 0.5) 70%);
+  background: var(--atmosphere-bg);
 }
 
 .grain {
@@ -278,15 +314,15 @@ html.has-cursor textarea {
   padding: 0.55rem 0.55rem 0.55rem 1rem;
   border-radius: 999px;
   border: 1px solid var(--line);
-  background: rgba(8, 12, 18, 0.5);
+  background: var(--nav-bg);
   backdrop-filter: blur(18px) saturate(140%);
   -webkit-backdrop-filter: blur(18px) saturate(140%);
   transition: background 0.4s, border-color 0.4s;
 }
 
 html.is-scrolled .nav-pill {
-  background: rgba(8, 12, 18, 0.82);
-  border-color: rgba(255, 255, 255, 0.14);
+  background: var(--nav-bg-scrolled);
+  border-color: var(--line);
 }
 
 .brand {
@@ -306,7 +342,7 @@ html.is-scrolled .nav-pill {
   place-items: center;
   font-size: 0.78rem;
   background: linear-gradient(135deg, var(--cyan), var(--lime));
-  color: #041014;
+  color: var(--btn-ink);
 }
 
 .brand em {
@@ -336,7 +372,7 @@ html.is-scrolled .nav-pill {
 }
 
 .nav-links a.is-active {
-  color: #041014;
+  color: var(--btn-ink);
   background: var(--cyan);
 }
 
@@ -346,12 +382,32 @@ html.is-scrolled .nav-pill {
   gap: 0.5rem;
 }
 
+.theme-toggle {
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background 0.25s, border-color 0.25s, transform 0.25s var(--ease);
+}
+
+.theme-toggle:hover {
+  background: var(--surface-hover);
+  border-color: var(--cyan);
+  transform: scale(1.05);
+}
+
 .nav-toggle {
   width: 2.5rem;
   height: 2.5rem;
   border-radius: 12px;
   border: 1px solid var(--line);
-  background: rgba(255, 255, 255, 0.03);
+  background: var(--surface);
   display: inline-flex;
   flex-direction: column;
   justify-content: center;
@@ -396,7 +452,7 @@ html.is-scrolled .nav-pill {
     padding: 0.6rem;
     border-radius: 20px;
     border: 1px solid var(--line);
-    background: rgba(8, 12, 18, 0.94);
+    background: var(--nav-mobile-bg);
     backdrop-filter: blur(18px);
   }
 
@@ -429,22 +485,23 @@ html.is-scrolled .nav-pill {
 
 .btn-primary {
   background: linear-gradient(120deg, var(--cyan), var(--lime));
-  color: #041014;
-  box-shadow: 0 10px 40px -12px rgba(62, 224, 208, 0.6);
+  color: var(--btn-ink);
+  box-shadow: 0 10px 40px -12px rgba(62, 224, 208, 0.5);
 }
 
 .btn-primary:hover {
-  box-shadow: 0 18px 50px -10px rgba(232, 255, 107, 0.55);
+  box-shadow: 0 18px 50px -10px rgba(232, 255, 107, 0.45);
 }
 
 .btn-ghost {
   border-color: var(--line);
-  background: rgba(255, 255, 255, 0.03);
+  background: var(--surface);
   backdrop-filter: blur(10px);
 }
 
 .btn-ghost:hover {
-  border-color: rgba(62, 224, 208, 0.5);
+  background: var(--surface-hover);
+  border-color: var(--cyan);
 }
 
 /* ---------- Hero ---------- */
@@ -471,7 +528,8 @@ html.is-scrolled .nav-pill {
   padding: 0.5rem 0.9rem;
   border-radius: 999px;
   border: 1px solid var(--line);
-  background: rgba(255, 255, 255, 0.03);
+  background: var(--surface);
+  backdrop-filter: blur(12px);
   font-family: var(--font-mono);
   font-size: 0.72rem;
   letter-spacing: 0.12em;
@@ -569,7 +627,8 @@ html.is-scrolled .nav-pill {
   padding: 0.55rem 0.95rem;
   border-radius: 999px;
   border: 1px solid var(--line);
-  background: rgba(255, 255, 255, 0.03);
+  background: var(--surface);
+  backdrop-filter: blur(12px);
   font-size: 0.85rem;
   color: var(--muted);
 }
@@ -666,7 +725,7 @@ html.is-scrolled .nav-pill {
   border-radius: 24px;
   backdrop-filter: blur(18px) saturate(140%);
   -webkit-backdrop-filter: blur(18px) saturate(140%);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07), 0 40px 80px -50px rgba(0, 0, 0, 0.9);
+  box-shadow: var(--glass-shadow);
 }
 
 /* Tilt + spotlight (driven by TiltCard via CSS variables) */
@@ -862,7 +921,7 @@ html.is-scrolled .nav-pill {
   letter-spacing: -0.04em;
   white-space: nowrap;
   color: transparent;
-  -webkit-text-stroke: 1px rgba(238, 244, 248, 0.4);
+  -webkit-text-stroke: 1px var(--marquee-stroke);
 }
 
 .marquee-word.is-solid {
@@ -885,7 +944,8 @@ html.is-scrolled .nav-pill {
   padding: 0.9rem 1.3rem;
   border-radius: 16px;
   border: 1px solid var(--line);
-  background: rgba(255, 255, 255, 0.03);
+  background: var(--surface);
+  backdrop-filter: blur(12px);
   font-size: 0.9rem;
   color: var(--muted);
 }
@@ -1039,15 +1099,15 @@ html.is-scrolled .nav-pill {
   padding: 1rem 1.1rem;
   border-radius: 16px;
   border: 1px solid var(--line);
-  background: rgba(255, 255, 255, 0.02);
+  background: var(--surface);
   text-align: left;
   cursor: pointer;
   transition: border-color 0.3s, background 0.3s;
 }
 
 .contact-link:hover {
-  border-color: rgba(62, 224, 208, 0.45);
-  background: rgba(62, 224, 208, 0.06);
+  border-color: var(--cyan);
+  background: var(--surface-hover);
 }
 
 .contact-link.is-static {
@@ -1056,7 +1116,7 @@ html.is-scrolled .nav-pill {
 
 .contact-link.is-static:hover {
   border-color: var(--line);
-  background: rgba(255, 255, 255, 0.02);
+  background: var(--surface);
 }
 
 .contact-link small {
@@ -1110,7 +1170,7 @@ html.is-scrolled .nav-pill {
   padding: 1rem 1.05rem;
   border-radius: 14px;
   border: 1px solid var(--line);
-  background: rgba(3, 6, 9, 0.6);
+  background: var(--input-bg);
   outline: none;
   transition: border-color 0.3s, box-shadow 0.3s;
 }
@@ -1182,8 +1242,8 @@ html.is-scrolled .nav-pill {
   pointer-events: none;
   padding: 0.3rem 0.6rem;
   border-radius: 999px;
-  border: 1px solid rgba(62, 224, 208, 0.4);
-  background: rgba(5, 8, 12, 0.7);
+  border: 1px solid var(--cyan);
+  background: var(--chip-bg);
   font-family: var(--font-mono);
   font-size: 11px;
   letter-spacing: 0.06em;

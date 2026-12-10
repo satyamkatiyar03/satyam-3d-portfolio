@@ -91,8 +91,10 @@ function World() {
   )
 }
 
-export default function SceneRoot() {
+export default function SceneRoot({ theme = 'dark' }: { theme?: 'dark' | 'light' }) {
   const mobile = typeof window !== 'undefined' && window.matchMedia('(max-width: 768px)').matches
+  const isLight = theme === 'light'
+  const bg = isLight ? '#edf2f7' : '#05080c'
 
   return (
     <div className="scene-root" aria-hidden="true">
@@ -105,16 +107,18 @@ export default function SceneRoot() {
           toneMapping: THREE.ACESFilmicToneMapping,
         }}
       >
-        <color attach="background" args={['#05080c']} />
-        <fog attach="fog" args={['#05080c', 5, 17]} />
+        <color attach="background" args={[bg]} />
+        <fog attach="fog" args={[bg, 5, 18]} />
 
         <SceneEnvironment />
-        <ambientLight intensity={0.3} />
-        <directionalLight position={[4, 6, 4]} intensity={1.2} color="#e6fffb" />
-        <pointLight position={[-3, -1, 3]} intensity={30} color={C.lime} distance={20} />
-        <pointLight position={[3, 2, 2]} intensity={30} color={C.cyan} distance={20} />
+        <ambientLight intensity={isLight ? 0.95 : 0.3} />
+        <directionalLight position={[4, 6, 4]} intensity={isLight ? 1.8 : 1.2} color={isLight ? '#ffffff' : '#e6fffb'} />
+        <pointLight position={[-3, -1, 3]} intensity={isLight ? 16 : 30} color={C.lime} distance={20} />
+        <pointLight position={[3, 2, 2]} intensity={isLight ? 16 : 30} color={C.cyan} distance={20} />
 
-        <Stars radius={80} depth={60} count={mobile ? 900 : 2500} factor={3} saturation={0} fade speed={0.5} />
+        {!isLight && (
+          <Stars radius={80} depth={60} count={mobile ? 900 : 2500} factor={3} saturation={0} fade speed={0.5} />
+        )}
 
         <Director />
         <Suspense fallback={null}>
@@ -123,8 +127,13 @@ export default function SceneRoot() {
 
         {!mobile && (
           <EffectComposer multisampling={0}>
-            <Bloom intensity={0.9} luminanceThreshold={0.18} luminanceSmoothing={0.3} mipmapBlur />
-            <Vignette eskil={false} offset={0.25} darkness={0.75} />
+            <Bloom
+              intensity={isLight ? 0.35 : 0.9}
+              luminanceThreshold={isLight ? 0.5 : 0.18}
+              luminanceSmoothing={0.3}
+              mipmapBlur
+            />
+            <Vignette eskil={false} offset={0.25} darkness={isLight ? 0.15 : 0.75} />
           </EffectComposer>
         )}
       </Canvas>
